@@ -24,5 +24,8 @@ and sends under the owner's standing auto-send policy. A companion script
 
 The decoy persona's surname is redacted as `[SURNAME]` throughout this
 archive copy, per the owner's rule that the full name never leaves internal
-records. Production code on the server is unredacted and remains the source
+records. The same treatment applies to the owner's phone-number fragments
+and street name inside the featured-exchange filter list — they appear as
+`<phone-fragment-…>` / `<street-name>` placeholders in this copy.
+Production code on the server is unredacted and remains the source
 of truth; this repo is a safety copy, not a deploy source.

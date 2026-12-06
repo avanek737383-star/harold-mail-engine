@@ -74,8 +74,8 @@ CATEGORY_LABELS = {
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 URL_RE = re.compile(r"(?:https?://|www\.)\S+", re.I)
 PHONE_RE = re.compile(r"(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}")
-FORBIDDEN = ["barbara[SURNAME]", "[SURNAME]", "avanek", "vaneka", "andrew van ek", "jasper",
-             "hudsonville", "290-4236", "710-1489", "279-8146", "haroldbennet555"]
+FORBIDDEN = ["barbara[SURNAME]", "[SURNAME]", "avanek", "vaneka", "andrew van ek", "<street-name>",
+             "hudsonville", "<phone-fragment-1>", "<phone-fragment-2>", "<phone-fragment-3>", "haroldbennet555"]
 
 DRY_RUN = "--dry-run" in sys.argv
 
@@ -295,7 +295,7 @@ def sanitize_text(text, barb_email, scammer_email):
     text = re.sub(r"(?i)\bavanek\w*", "[name removed]", text)
     text = re.sub(r"(?i)\bvan\s+ek\b", "[name removed]", text)
     text = re.sub(r"(?i)\bandrew\b", "[name removed]", text)
-    text = re.sub(r"(?i)\bjasper\b|\bhudsonville\b", "[place removed]", text)
+    text = re.sub(r"(?i)\b<street-name>\b|\bhudsonville\b", "[place removed]", text)
     text = PHONE_RE.sub("[number removed]", text)
     # Collapse 3+ blank lines; trim trailing spaces per line.
     text = re.sub(r"\n{3,}", "\n\n", "\n".join(l.rstrip() for l in text.splitlines()))
